@@ -19,6 +19,7 @@ from OpenGL.GL import *
 from OpenGL.GLUT import *
 from OpenGL.GLU import *
 from math import tan, pi
+import pyrr
 from Types import Types
 from Geometries import Geometries
 from ViewSettings import ViewSettings
@@ -60,26 +61,17 @@ class GLWidget(QGLWidget):
     # from _GLWidget import resizeGL
     def resizeGL(self, w, h):
         def perspective(fovY, aspect, zNear, zFar):
-            fH =tan(fovY / 360. * pi) * zNear
+            fH = tan(fovY / 360. * pi) * zNear
             fW = fH * aspect
             glFrustum(-fW, fW, -fH, fH, zNear, zFar)
 
-        # oratio = self.width() /self.height()
         ratio = 1.267
-        
- 
 
         if h * ratio > w:
             h = round(w / ratio)
-
         else:
             w = round(h * ratio)
 
-
-        # print(" widget resizeGL")        
-        # print(w)
-        # print(h)
-        
         glViewport(0, 0, w, h)
         glMatrixMode(GL_PROJECTION)
         glLoadIdentity()
@@ -95,7 +87,6 @@ class GLWidget(QGLWidget):
         
     def paintGL(self):
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT)
-        # glViewport(0,0,self.width-self.wstep,self.height)
         glLoadIdentity()
 
         self.show.update()
@@ -336,6 +327,14 @@ class mainWindow(QMainWindow):
     #     # self.resize(self.width(), self.height())
     #     self.glWidget.resizeEvent(event)
   
+
+# Request OpenGL 2.1 Compatibility Profile — must be set before QApplication is created.
+# Compatibility profile keeps GL_QUADS, glMatrixMode, glFrustum etc.
+# The shader fix (removing unsupported ARB extensions) handles GLSL compatibility.
+fmt = QGLFormat()
+fmt.setVersion(2, 1)
+fmt.setProfile(QGLFormat.CompatibilityProfile)
+QGLFormat.setDefaultFormat(fmt)
 
 #deal with dpi
 QApplication.setAttribute(Qt.AA_EnableHighDpiScaling, True) #enable highdpi scaling

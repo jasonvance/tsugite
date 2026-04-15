@@ -14,7 +14,7 @@ from Types import Types
 from Show import Show
 
 def initializeGL(self):
-    self.qglClearColor(QColor(255, 255, 255))
+    glClearColor(1.0, 1.0, 1.0, 1.0)
     glEnable(GL_DEPTH_TEST)                  # enable depth testing
     sax = self.parent.findChild(QComboBox, "comboSLIDE").currentIndex()
     dim = self.parent.findChild(QSpinBox, "spinBoxRES").value()
